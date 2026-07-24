@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/site/Layout";
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitLead } from "@/lib/leads.functions";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/enquiry")({
   head: () => ({
@@ -19,6 +22,36 @@ export const Route = createFileRoute("/enquiry")({
 
 function Enquiry() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const submit = useServerFn(submitLead);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (submitting) return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      phone: String(fd.get("phone") ?? "").trim(),
+      location: String(fd.get("location") ?? "").trim(),
+      course_interest: String(fd.get("course_interest") ?? "").trim(),
+      experience_level: String(fd.get("experience_level") ?? "").trim(),
+      message: String(fd.get("message") ?? "").trim(),
+    };
+    setSubmitting(true);
+    try {
+      await submit({ data: payload });
+      setSent(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      console.error(err);
+      toast.error("Could not submit your enquiry. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <SiteLayout>
       <PageHero eyebrow="Student enquiry" title="Get personalized course guidance." subtitle="Tell us a bit about your goals and our advisors will build a personalized learning plan for you." />
@@ -30,10 +63,7 @@ function Enquiry() {
             <p className="mt-2 text-muted-foreground">Thanks for reaching out. A Mentora advisor will contact you within 24 hours.</p>
           </div>
         ) : (
-          <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-            className="rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-card)]"
-          >
+          <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-card)]">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name" name="name" required />
               <Field label="Email address" name="email" type="email" required />
@@ -44,8 +74,8 @@ function Enquiry() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-sm font-medium">Course interest</label>
-                <select required className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30">
-                  <option value="">Select a track</option>
+                <select name="course_interest" required defaultValue="" className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30">
+                  <option value="" disabled>Select a track</option>
                   <option>Cloud & DevOps</option>
                   <option>Cybersecurity</option>
                   <option>Data & AI</option>
@@ -55,7 +85,7 @@ function Enquiry() {
               </div>
               <div>
                 <label className="block text-sm font-medium">Experience level</label>
-                <select className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30">
+                <select name="experience_level" defaultValue="Beginner" className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30">
                   <option>Beginner</option>
                   <option>Intermediate</option>
                   <option>Advanced</option>
@@ -65,7 +95,7 @@ function Enquiry() {
 
             <div className="mt-4">
               <label className="block text-sm font-medium">Anything else we should know?</label>
-              <textarea rows={4} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30" />
+              <textarea name="message" rows={4} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30" />
             </div>
 
             <label className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
@@ -73,8 +103,9 @@ function Enquiry() {
               <span>I agree to be contacted by Mentora Global about my enquiry.</span>
             </label>
 
-            <button type="submit" className="mt-6 w-full rounded-md bg-[image:var(--gradient-primary)] px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] sm:w-auto">
-              Submit enquiry
+            <button type="submit" disabled={submitting} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[image:var(--gradient-primary)] px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] disabled:opacity-70 sm:w-auto">
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              {submitting ? "Submitting..." : "Submit enquiry"}
             </button>
           </form>
         )}
