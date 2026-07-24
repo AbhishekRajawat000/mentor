@@ -48,24 +48,8 @@ export const submitLead = createServerFn({ method: "POST" })
       throw new Error("Could not save enquiry. Please try again.");
     }
 
-    // Best-effort admin notification via Lovable Emails.
-    // Silently no-ops until an email domain is configured.
-    try {
-      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-      await sendTemplateEmail("enquiry-notification", "afroz@mentoraglobal.net", {
-        templateData: {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          location: data.location || "—",
-          course_interest: data.course_interest,
-          experience_level: data.experience_level || "—",
-          message: data.message || "—",
-        },
-      });
-    } catch (err) {
-      console.warn("[leads] notification email skipped", err);
-    }
+    // Email notification is wired in a follow-up step once the sender domain
+    // is configured. Until then the enquiry is safely stored in the database.
 
     return { ok: true };
   });
