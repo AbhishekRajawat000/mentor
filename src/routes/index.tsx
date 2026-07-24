@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
       { title: "Mentora Global — Learn. Certify. Grow." },
       { name: "description", content: "Mentora Global delivers career-focused technology training, certifications and corporate learning programs for students and professionals worldwide." },
       { property: "og:title", content: "Mentora Global — Learn. Certify. Grow." },
-      { property: "og:description", content: "Career-focused technology training and certifications for students and enterprises." },
+      { property: "og:description", content: "Mentora Global delivers career-focused technology training, certifications and corporate learning programs for students and professionals worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

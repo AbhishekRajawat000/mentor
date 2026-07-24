@@ -8,7 +8,6 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -78,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Mentora Global — Learn. Certify. Grow." },
+      { name: "description", content: "Mentora Global delivers career-focused technology training, certifications and corporate learning programs for students and professionals worldwide." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Mentora Global — Learn. Certify. Grow." },
+      { property: "og:description", content: "Mentora Global delivers career-focused technology training, certifications and corporate learning programs for students and professionals worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Mentora Global — Learn. Certify. Grow." },
+      { name: "twitter:description", content: "Mentora Global delivers career-focused technology training, certifications and corporate learning programs for students and professionals worldwide." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b983bada-c74b-4cc4-930d-7fc1b113d667/id-preview-3c349f53--95af4832-e2e3-4745-99c2-16bfdb8c2ed0.lovable.app-1784903620378.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b983bada-c74b-4cc4-930d-7fc1b113d667/id-preview-3c349f53--95af4832-e2e3-4745-99c2-16bfdb8c2ed0.lovable.app-1784903620378.png" },
     ],
     links: [
       {
@@ -122,7 +125,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
 }
