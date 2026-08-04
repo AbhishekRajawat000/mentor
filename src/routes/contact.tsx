@@ -76,7 +76,7 @@ function Contact() {
         </div>
 
         <form
-          onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+          onSubmit={onSubmit}
           className="rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-card)]"
         >
           <h2 className="text-2xl font-bold">Send us a message</h2>
@@ -89,13 +89,14 @@ function Contact() {
             <Field label="Phone (optional)" name="phone" />
           </div>
           <div className="mt-4">
-            <label className="block text-sm font-medium">Message</label>
-            <textarea required rows={5} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30" />
+            <label htmlFor="message" className="block text-sm font-medium">Message</label>
+            <textarea id="message" name="message" required rows={5} maxLength={2000} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30" />
           </div>
-          <button type="submit" className="mt-6 inline-flex items-center rounded-md bg-[image:var(--gradient-primary)] px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)]">
-            Send message
+          <button type="submit" disabled={sending} className="mt-6 inline-flex items-center rounded-md bg-[image:var(--gradient-primary)] px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] disabled:opacity-60">
+            {sending ? "Sending…" : "Send message"}
           </button>
-          {sent && <p className="mt-4 text-sm font-medium text-primary">Thanks! We'll be in touch shortly.</p>}
+          {error && <p className="mt-4 text-sm font-medium text-destructive">{error}</p>}
+          {sent && !error && <p className="mt-4 text-sm font-medium text-primary">Thanks! We'll be in touch shortly.</p>}
         </form>
       </section>
     </SiteLayout>
