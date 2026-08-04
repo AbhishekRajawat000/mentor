@@ -30,16 +30,7 @@ function Contact() {
               <Mail className="mt-1 h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-semibold">Email</p>
-                <p className="text-sm text-muted-foreground">hello@mentoraglobal.com</p>
-              </div>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-            <div className="flex items-start gap-3">
-              <Phone className="mt-1 h-5 w-5 text-primary" />
-              <div>
-                <p className="text-sm font-semibold">Phone</p>
-                <p className="text-sm text-muted-foreground">+1 (555) 010-2024</p>
+                <p className="text-sm text-muted-foreground">afroz@mentoraglobal.net</p>
               </div>
             </div>
           </div>
