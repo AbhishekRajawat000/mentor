@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/site/Layout";
 import { Mail, MapPin } from "lucide-react";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitMessage } from "@/lib/leads.functions";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
