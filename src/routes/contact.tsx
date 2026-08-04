@@ -21,6 +21,34 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const send = useServerFn(submitMessage);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentFormTargetFix ?? e.currentTarget);
+    setSending(true);
+    setError(null);
+    try {
+      await send({
+        data: {
+          name: String(form.get("name") ?? ""),
+          email: String(form.get("email") ?? ""),
+          company: String(form.get("company") ?? ""),
+          phone: String(form.get("phone") ?? ""),
+          message: String(form.get("message") ?? ""),
+        },
+      });
+      setSent(true);
+      (e.target as HTMLFormElement).reset();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <SiteLayout>
       <PageHero eyebrow="Contact" title="Let's start a conversation." subtitle="Whether you're a learner exploring a course or a company planning team training, our team is here to help." />
