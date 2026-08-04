@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Mentora Global Learning Hub
+
+Build a modern EdTech website for Mentora Global. Include Home, About, Courses, Corporate Training, Contact, Student Enquiry Form, Blog, and mention our partnership with uCertify (only if officially authorized). Make it responsive with a blue and white professional design.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://mentora-bloom-learn.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/95af4832-e2e3-4745-99c2-16bfdb8c2ed0).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
