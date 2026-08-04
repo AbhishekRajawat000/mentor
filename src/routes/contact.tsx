@@ -27,7 +27,7 @@ function Contact() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentFormTargetFix ?? e.currentTarget);
+    const form = new FormData(e.currentTarget);
     setSending(true);
     setError(null);
     try {
